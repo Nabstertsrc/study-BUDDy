@@ -1,0 +1,221 @@
+const CORE_GAMES = [
+  {
+    id: 'shape-sorter',
+    title: 'Shape Sorter',
+    icon: '🔵',
+    category: 'Maths',
+    difficulty: 'Easy',
+    accent: '#38bdf8',
+    relativePath: 'shape-sorter/index.html',
+    description: 'A colorful drag-and-drop geometry game for early learners.',
+    objective: 'Match the interactive shapes to their outlines to score points.',
+    controls: 'Drag and drop with mouse or touch.',
+    skills: ['Geometry', 'Motor skills', 'Shape recognition'],
+    subjectKey: 'maths',
+    gradeRange: [1, 4],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'phonics-phrog',
+    title: 'Phonics Phrog',
+    icon: '🐸',
+    category: 'Language',
+    difficulty: 'Easy',
+    accent: '#22c55e',
+    relativePath: 'phonics-phrog/index.html',
+    description: 'Help the frog catch flies with the correct vowel sounds.',
+    objective: 'Listen/read the target sound and snap the matching word-fly.',
+    controls: 'Click or tap the flies to catch them.',
+    skills: ['Phonics', 'Reading', 'Reaction speed'],
+    subjectKey: 'english',
+    gradeRange: [1, 4],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'cell-inspector',
+    title: 'Cell Inspector',
+    icon: '🔬',
+    category: 'Science',
+    difficulty: 'Medium',
+    accent: '#a855f7',
+    relativePath: 'cell-inspector/index.html',
+    description: 'Explore the microscopic world by identifying cell organelles.',
+    objective: 'Find and click the correct parts of the cell based on their names.',
+    controls: 'Click or tap the interactive cell parts.',
+    skills: ['Biology', 'Observation', 'Vocabulary'],
+    subjectKey: 'science',
+    gradeRange: [5, 10],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'map-explorer',
+    title: 'Map Explorer',
+    icon: '🌍',
+    category: 'Geography',
+    difficulty: 'Medium',
+    accent: '#eab308',
+    relativePath: 'map-explorer/index.html',
+    description: 'Travel the globe and identify the 7 continents.',
+    objective: 'Match the continent name to the correct region on the world map.',
+    controls: 'Click or tap the continents on the map.',
+    skills: ['Geography', 'Spatial awareness', 'World knowledge'],
+    subjectKey: 'geography',
+    gradeRange: [3, 9],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'fluffy-jump',
+    title: 'Fluffy Jump Academy',
+    icon: '☁️',
+    category: 'Arcade',
+    difficulty: 'Medium',
+    accent: '#f97316',
+    relativePath: 'fluffy-jump/index.html',
+    description: 'An endless sky-runner with double jumps, dash boosts, combo stars, and mission-based progression.',
+    objective: 'Stay airborne, dodge hazards, collect stars, and push your distance record further each run.',
+    controls: 'Space or tap to jump, D or Dash to burst forward, P to pause.',
+    skills: ['Timing', 'Focus', 'Reaction speed'],
+    subjectKey: 'arcade',
+    gradeRange: [3, 12],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'word-quest',
+    title: 'Word Quest Remix',
+    icon: '📝',
+    category: 'Language',
+    difficulty: 'Medium',
+    accent: '#22c55e',
+    relativePath: 'word-quest/index.html',
+    description: 'A vocabulary lab with definition rounds, word scrambles, hint tokens, and streak bonuses.',
+    objective: 'Build vocabulary points by matching meanings, unscrambling words, and maintaining your streak.',
+    controls: 'Use the on-screen buttons or keyboard to type answers in scramble mode.',
+    skills: ['Vocabulary', 'Spelling', 'Reading'],
+    subjectKey: 'english',
+    gradeRange: [4, 12],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'snake-game',
+    title: 'Color Mix Snake',
+    icon: '🐍',
+    category: 'Arcade',
+    difficulty: 'Hard',
+    accent: '#38bdf8',
+    relativePath: 'snake-game/index.html',
+    description: 'A polished snake challenge with color-mixing goals, custom skins, and multiple learning categories.',
+    objective: 'Steer the snake, mix the right colors, and survive longer while chasing a higher score.',
+    controls: 'Arrow keys to move, menu buttons to change category, skin, and speed.',
+    skills: ['Strategy', 'Coordination', 'Pattern recognition'],
+    subjectKey: 'arcade',
+    gradeRange: [5, 12],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'number-ninja',
+    title: 'Number Ninja',
+    icon: '🥷',
+    category: 'Maths',
+    difficulty: 'Adaptive',
+    accent: '#8b5cf6',
+    relativePath: 'number-ninja/index.html',
+    description: 'A rapid-fire arithmetic arena with adaptive levels, combo scoring, and freeze/skip boosts.',
+    objective: 'Answer quickly, keep your combo alive, and beat the timer before the dojo closes.',
+    controls: 'Click answers, press the matching number key, or use the power buttons.',
+    skills: ['Mental maths', 'Speed', 'Accuracy'],
+    subjectKey: 'maths',
+    gradeRange: [2, 12],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+  {
+    id: 'memory-matrix',
+    title: 'Memory Matrix',
+    icon: '🧩',
+    category: 'Memory',
+    difficulty: 'Medium',
+    accent: '#ec4899',
+    relativePath: 'memory-matrix/index.html',
+    description: 'A memory-match challenge with grid difficulty options, power peeks, and local best-time tracking.',
+    objective: 'Reveal matching pairs in as few moves as possible and clear larger boards as you improve.',
+    controls: 'Click cards to flip them, use Peek or Shuffle boosts from the control panel.',
+    skills: ['Memory', 'Concentration', 'Planning'],
+    subjectKey: 'memory',
+    gradeRange: [2, 12],
+    levels: ['Support', 'Core', 'Advanced'],
+    modes: ['Practice', 'Sprint', 'Mastery'],
+  },
+]
+
+const QUEST_SUBJECTS = [
+  { key: 'maths', title: 'Maths', category: 'Maths', icon: '➗', accent: '#3b82f6', mode: 'math', skills: ['Arithmetic', 'Reasoning', 'Number sense'] },
+  { key: 'english', title: 'English', category: 'Language', icon: '📝', accent: '#22c55e', mode: 'words', skills: ['Vocabulary', 'Spelling', 'Comprehension'] },
+  { key: 'science', title: 'Science', category: 'Science', icon: '🔬', accent: '#a855f7', mode: 'science', skills: ['Observation', 'Concept mapping', 'Inquiry'] },
+  { key: 'geography', title: 'Geography', category: 'Geography', icon: '🌍', accent: '#eab308', mode: 'geo', skills: ['Map skills', 'Place knowledge', 'Spatial thinking'] },
+  { key: 'history', title: 'History', category: 'Social Studies', icon: '🏛️', accent: '#f97316', mode: 'history', skills: ['Chronology', 'Source clues', 'Context'] },
+  { key: 'art', title: 'Art', category: 'Creative Arts', icon: '🎨', accent: '#ec4899', mode: 'art', skills: ['Visual literacy', 'Creativity', 'Classification'] },
+  { key: 'coding', title: 'Coding', category: 'Technology', icon: '💻', accent: '#06b6d4', mode: 'coding', skills: ['Logic', 'Patterns', 'Debug thinking'] },
+  { key: 'life-skills', title: 'Life Skills', category: 'Life Skills', icon: '❤️', accent: '#ef4444', mode: 'life', skills: ['Decision-making', 'Wellbeing', 'Safety'] },
+  { key: 'economics', title: 'Economics', category: 'Business', icon: '💰', accent: '#84cc16', mode: 'economics', skills: ['Financial literacy', 'Choices', 'Tradeoffs'] },
+  { key: 'technology', title: 'Technology', category: 'Technology', icon: '⚙️', accent: '#6366f1', mode: 'technology', skills: ['Systems thinking', 'Design', 'Tools'] },
+]
+
+function gradeBand(grade) {
+  if (grade <= 3) return 'Foundation'
+  if (grade <= 6) return 'Intermediate'
+  if (grade <= 9) return 'Senior'
+  return 'FET'
+}
+
+function createGradeQuestGames() {
+  const grades = Array.from({ length: 12 }, (_, index) => index + 1)
+  return grades.flatMap((grade) =>
+    QUEST_SUBJECTS.map((subject) => ({
+      id: `grade-${grade}-${subject.key}-svg-quest`,
+      title: `Grade ${grade} ${subject.title} SVG Quest`,
+      icon: subject.icon,
+      category: subject.category,
+      difficulty: gradeBand(grade),
+      accent: subject.accent,
+      relativePath: `grade-quests/index.html?grade=${grade}&subject=${subject.key}&mode=${subject.mode}`,
+      description: `Interactive ${subject.title.toLowerCase()} practice for Grade ${grade} using animated SVG scenes and adaptive question rounds.`,
+      objective: `Complete 10 rounds, keep your streak, and improve your Grade ${grade} ${subject.title.toLowerCase()} confidence.`,
+      controls: 'Click/tap an answer card, then use Next Round to continue.',
+      skills: subject.skills,
+      subjectKey: subject.key,
+      grade,
+      gradeRange: [grade, grade],
+      levels: ['Support', 'Core', 'Advanced'],
+      modes: ['Practice', 'Sprint', 'Mastery'],
+    }))
+  )
+}
+
+export const GAME_CATALOG = [...CORE_GAMES, ...createGradeQuestGames()]
+
+export function getGames() {
+  const base = import.meta.env.BASE_URL || '/'
+  return GAME_CATALOG.map((game) => ({
+    ...game,
+    path: `${base}${game.relativePath}`,
+  }))
+}
+
+export function getGameById(gameId) {
+  return getGames().find((game) => game.id === gameId)
+}
+
+export function getCoreGames() {
+  return getGames().filter((game) => CORE_GAMES.some((core) => core.id === game.id))
+}
+
+export function getQuestGames() {
+  return getGames().filter((game) => String(game.id).includes('-svg-quest'))
+}

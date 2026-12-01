@@ -173,6 +173,44 @@ export const BackendBridge = {
     },
 
     /**
+     * Generate an educational image via the Python backend.
+     * @param {string} prompt
+     * @param {Object} options
+     * @returns {Promise<string>} Image URL
+     */
+    async generateImage(prompt, options = {}) {
+        const keys = getAPIKeys();
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 90000);
+
+        try {
+            const response = await fetch(`${BASE_URLS.PYTHON}/image`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    prompt,
+                    ...(Object.values(keys).some(k => k !== null) ? { keys } : {}),
+                    ...options
+                }),
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || `Python Backend Error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            if (!data.url) throw new Error(data.error || 'No image URL returned');
+            return data.url;
+        } catch (error) {
+            clearTimeout(timeoutId);
+            throw error;
+        }
+    },
+
+    /**
      * Robustly extracts and parses JSON from a string that might contain markdown or extra text.
      * Now uses centralized safeJsonParser for consistency.
      */

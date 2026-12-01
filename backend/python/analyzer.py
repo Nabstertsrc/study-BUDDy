@@ -1,6 +1,8 @@
 import os
 import json
 import base64
+import time
+import urllib.parse
 import fitz  # PyMuPDF
 import sys
 import requests
@@ -614,6 +616,51 @@ def classify():
             }), 200 # Return 200 so frontend can at least show the raw text in description
     
     return jsonify({"error": err or "Gemini failed to process this file type."}), 500
+
+@app.route('/image', methods=['POST'])
+def generate_image():
+    """Generate an educational image. Prefers OpenAI DALL·E when keyed; else Pollinations (free)."""
+    try:
+        data = request.json or {}
+        prompt = (data.get('prompt') or '').strip()
+        if not prompt:
+            return jsonify({"error": "Missing prompt"}), 400
+
+        _, openai_key, _, _, _ = configure_api_keys(data)
+        edu_prompt = f"Educational diagram / study illustration, clear labels, suitable for students, no watermarks: {prompt}"
+
+        # Prefer OpenAI when available
+        if openai_key:
+            try:
+                client = OpenAI(api_key=openai_key)
+                result = client.images.generate(
+                    model="dall-e-3",
+                    prompt=edu_prompt[:4000],
+                    n=1,
+                    size="1024x1024",
+                )
+                url = result.data[0].url
+                if url:
+                    print("DEBUG: Image generated via OpenAI DALL·E")
+                    return jsonify({"url": url, "provider": "openai"})
+            except Exception as e:
+                print(f"DEBUG: OpenAI image failed → {e}")
+                sys.stdout.flush()
+
+        # Free Pollinations fallback (no API key)
+        seed = data.get('seed') or int(time.time())
+        encoded = urllib.parse.quote(edu_prompt[:1500])
+        poll_url = (
+            f"https://image.pollinations.ai/prompt/{encoded}"
+            f"?width=1024&height=1024&nologo=true&enhance=true&seed={seed}"
+        )
+        print("DEBUG: Image URL via Pollinations (free)")
+        return jsonify({"url": poll_url, "provider": "pollinations"})
+    except Exception as e:
+        print(f"DEBUG: Exception in /image: {e}")
+        sys.stdout.flush()
+        return handle_exception(e)
+
 
 @app.route('/generate', methods=['POST'])
 def generate():

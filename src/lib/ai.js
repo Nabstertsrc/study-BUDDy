@@ -209,6 +209,60 @@ export const generateWithOpenAI = async (prompt, systemPrompt = "", options = {}
 
 // Orchestrator that chooses or combines
 export const studyBuddyAI = {
+    async generateImage(prompt, options = {}) {
+        const educationalPrompt = `Educational diagram / study illustration, clear labels, suitable for students, no watermarks: ${prompt}`;
+
+        // 1) Prefer Python backend (uses server keys + Pollinations fallback)
+        try {
+            const backendUrl = await BackendBridge.generateImage(educationalPrompt, options);
+            if (backendUrl) return backendUrl;
+        } catch (err) {
+            console.warn("Backend image generation unavailable, trying client fallbacks…", err.message);
+        }
+
+        // 2) OpenAI DALL·E when a local key is present
+        const { openai: apiKey } = getAPIKeys();
+        if (apiKey) {
+            const openai = new OpenAI({
+                apiKey,
+                dangerouslyAllowBrowser: true
+            });
+            try {
+                console.log(`AI: Requesting image generation from OpenAI for: "${prompt}"`);
+                const response = await openai.images.generate({
+                    model: "dall-e-3",
+                    prompt: educationalPrompt,
+                    n: 1,
+                    size: "1024x1024",
+                });
+                return response.data[0].url;
+            } catch (err) {
+                console.error("OpenAI image generation failed:", err);
+                if (err.message?.includes("model")) {
+                    try {
+                        const fallbackResponse = await openai.images.generate({
+                            model: "dall-e-2",
+                            prompt: educationalPrompt,
+                            n: 1,
+                            size: "512x512",
+                        });
+                        return fallbackResponse.data[0].url;
+                    } catch (fallbackErr) {
+                        console.warn("DALL·E-2 failed, falling back to Pollinations…", fallbackErr.message);
+                    }
+                }
+            }
+        }
+
+        // 3) Free Pollinations image API (no key required)
+        const seed = options.seed || Date.now();
+        const pollinationsUrl =
+            `https://image.pollinations.ai/prompt/${encodeURIComponent(educationalPrompt)}` +
+            `?width=1024&height=1024&nologo=true&enhance=true&seed=${seed}`;
+        console.log("AI: Using Pollinations free image generation");
+        return pollinationsUrl;
+    },
+
     async summarize(content, provider = "gemini") {
         const prompt = `Summarize the following study material into structured notes:\n\n${content}`;
         try {

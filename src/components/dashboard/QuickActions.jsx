@@ -7,6 +7,10 @@ import {
   Upload,
   Sparkles,
   ChevronRight,
+  Layers,
+  Image as ImageIcon,
+  BookOpen,
+  GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -25,6 +29,42 @@ const actions = [
     page: "StudyLab",
     params: "?tab=quiz",
     gradient: "from-violet-500 to-purple-600",
+    isAi: true
+  },
+  {
+    title: "Flashcards",
+    description: "Flip cards for active recall",
+    icon: Layers,
+    page: "StudyLab",
+    params: "?tab=flashcards",
+    gradient: "from-pink-500 to-rose-600",
+    isAi: true
+  },
+  {
+    title: "Image Generator",
+    description: "Diagrams for visual subjects",
+    icon: ImageIcon,
+    page: "StudyLab",
+    params: "?tab=imagegen",
+    gradient: "from-orange-500 to-red-500",
+    isAi: true
+  },
+  {
+    title: "Study Guide",
+    description: "Revision notes + mini quiz",
+    icon: BookOpen,
+    page: "StudyLab",
+    params: "?tab=studyguide",
+    gradient: "from-indigo-500 to-blue-600",
+    isAi: true
+  },
+  {
+    title: "Academic Coach",
+    description: "Tone & Harvard citations",
+    icon: GraduationCap,
+    page: "StudyLab",
+    params: "?tab=coach",
+    gradient: "from-amber-500 to-orange-600",
     isAi: true
   },
   {
@@ -51,7 +91,7 @@ const actions = [
     icon: Upload,
     page: "StudyLab",
     params: "?tab=materials",
-    gradient: "from-orange-500 to-red-500",
+    gradient: "from-slate-500 to-slate-700",
   },
 ];
 

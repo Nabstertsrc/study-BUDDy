@@ -18,7 +18,11 @@ import {
   Send,
   Clock,
   MessageSquareText,
-  Share2
+  Share2,
+  Layers,
+  BookOpen,
+  GraduationCap,
+  Image as ImageIcon,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -32,6 +36,10 @@ import PerformanceAnalysis from "@/components/studylab/PerformanceAnalysis";
 import ResourceSearch from "@/components/studylab/ResourceSearch";
 import TelegramDiscovery from "../components/studylab/TelegramDiscovery";
 import DocumentChat from "@/components/studylab/DocumentChat";
+import ImageGenerator from "@/components/studylab/ImageGenerator";
+import FlashcardGenerator from "@/components/studylab/FlashcardGenerator";
+import StudyGuideGenerator from "@/components/studylab/StudyGuideGenerator";
+import AcademicCoach from "@/components/studylab/AcademicCoach";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -44,8 +52,12 @@ import { useAiCredits } from "@/components/ads/AiAdGateProvider";
 
 const tabs = [
   { id: "quiz", label: "Quiz Generator", icon: Brain, color: "text-violet-600", bg: "bg-violet-100" },
+  { id: "flashcards", label: "Flashcards", icon: Layers, color: "text-pink-600", bg: "bg-pink-100" },
+  { id: "imagegen", label: "Image Generator", icon: ImageIcon, color: "text-rose-600", bg: "bg-rose-100" },
+  { id: "studyguide", label: "Study Guide", icon: BookOpen, color: "text-indigo-600", bg: "bg-indigo-100" },
   { id: "docchat", label: "Chat with Doc", icon: MessageSquareText, color: "text-cyan-600", bg: "bg-cyan-100" },
   { id: "notes", label: "Summarize Notes", icon: FileText, color: "text-blue-600", bg: "bg-blue-100" },
+  { id: "coach", label: "Academic Coach", icon: GraduationCap, color: "text-amber-600", bg: "bg-amber-100" },
   { id: "deepdive", label: "Deep Dive", icon: Lightbulb, color: "text-emerald-600", bg: "bg-emerald-100" },
   { id: "essay", label: "Essay Grader", icon: PenTool, color: "text-rose-600", bg: "bg-rose-100" },
   { id: "analysis", label: "Performance Analysis", icon: TrendingUp, color: "text-purple-600", bg: "bg-purple-100" },
@@ -100,7 +112,7 @@ export default function StudyLab() {
           Study Lab
         </h1>
         <p className="text-slate-500 mt-1 text-sm sm:text-base max-w-2xl">
-          Generate quizzes, summarize notes, and get in-depth explanations
+          Quizzes, flashcards, study guides, educational images, and AI coaching — all in one place
         </p>
         <AiCreditsHint />
       </div>
@@ -215,6 +227,56 @@ export default function StudyLab() {
               )}
             </div>
           </TabsContent>
+
+          <TabsContent value="flashcards" className="mt-0">
+            <div className="space-y-8">
+              <div className="bg-gradient-to-r from-pink-500/10 to-rose-500/10 rounded-2xl p-4 sm:p-6 border border-pink-200/50 flex items-start sm:items-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+                <div className="w-12 h-12 rounded-xl bg-pink-600 flex items-center justify-center shadow-lg shadow-pink-500/20 shrink-0">
+                  <Layers className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Interactive Flashcards</h3>
+                  <p className="text-sm text-slate-600">Flip cards for active recall — generate from a topic or your uploaded materials.</p>
+                </div>
+              </div>
+              <FlashcardGenerator materials={materials} />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="imagegen" className="mt-0">
+            <ImageGenerator />
+          </TabsContent>
+
+          <TabsContent value="studyguide" className="mt-0">
+            <div className="space-y-8">
+              <div className="bg-gradient-to-r from-indigo-500/10 to-blue-500/10 rounded-2xl p-4 sm:p-6 border border-indigo-200/50 flex items-start sm:items-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+                <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+                  <BookOpen className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Study Guide Builder</h3>
+                  <p className="text-sm text-slate-600">Full revision guides with concepts, examples, memory tips, and a mini quiz.</p>
+                </div>
+              </div>
+              <StudyGuideGenerator materials={materials} />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="coach" className="mt-0">
+            <div className="space-y-8">
+              <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-2xl p-4 sm:p-6 border border-amber-200/50 flex items-start sm:items-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+                <div className="w-12 h-12 rounded-xl bg-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+                  <GraduationCap className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Academic Tone Coach</h3>
+                  <p className="text-sm text-slate-600">Polish writing and check UNISA Harvard referencing before you submit.</p>
+                </div>
+              </div>
+              <AcademicCoach />
+            </div>
+          </TabsContent>
+
 
           <TabsContent value="deepdive" className="mt-0">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">

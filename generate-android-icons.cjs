@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const SOURCE_ICON = path.join(__dirname, 'src', 'assets', 'logo.png');
+const SOURCE_ICON = path.join(__dirname, 'public', 'icon.png');
 const ANDROID_RES_DIR = path.join(__dirname, 'android', 'app', 'src', 'main', 'res');
 
 // We want to generate the foreground icon (which should have a transparent background)
@@ -40,7 +40,7 @@ async function generateIcons() {
 
       // Generate legacy ic_launcher.png
       await sharp(SOURCE_ICON)
-        .resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+        .resize(size, size, { fit: 'cover' })
         .toFile(path.join(dir, 'ic_launcher.png'));
         
       // Generate round ic_launcher_round.png (just the same since logo might be square, or we can round it)
@@ -65,7 +65,7 @@ async function generateIcons() {
       const paddedSize = Math.floor(size * 0.65); 
       
       const resizedLogo = await sharp(SOURCE_ICON)
-        .resize(paddedSize, paddedSize, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+        .resize(paddedSize, paddedSize, { fit: 'contain', background: { r: 10, g: 14, b: 26, alpha: 1 } })
         .toBuffer();
 
       await sharp({
@@ -73,7 +73,7 @@ async function generateIcons() {
           width: size,
           height: size,
           channels: 4,
-          background: { r: 255, g: 255, b: 255, alpha: 0 } // transparent background
+          background: { r: 10, g: 14, b: 26, alpha: 1 } // dark background matching the icon
         }
       })
       .composite([{ input: resizedLogo, gravity: 'center' }])
