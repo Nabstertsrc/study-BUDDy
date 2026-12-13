@@ -6,7 +6,8 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="manifest" href="./manifest.json" crossorigin="use-credentials" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
   
   <!-- Aggressive Anti-Caching Headers to force fresh Vite builds -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -89,6 +90,7 @@
 
 <body>
   <div id="root"></div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 
 </html>
